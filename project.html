@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Robotics Learning Hub</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+}
+
+nav {
+    background: #334155;
+    padding: 10px;
+    text-align: center;
+}
+
+nav button {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background: #38bdf8;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+.box {
+    background: #1e293b;
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 5px solid #38bdf8;
+}
+
+pre {
+    background: black;
+    padding: 10px;
+    overflow-x: auto;
+}
+</style>
+</head>
+
+<body>
+   <nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>🤖 Robotics Learning Hub</header>
+
+<nav>
+<button onclick="show('intro')">Intro</button>
+<button onclick="show('line')">Line Follower</button>
+<button onclick="show('obstacle')">Obstacle Robot</button>
+<button onclick="show('bluetooth')">Bluetooth Car</button>
+<button onclick="show('others')">More Projects</button>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>{
+   s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+</script>
+
+<!-- INTRO -->
+<div id="intro" class="section active">
+<h2>Welcome</h2>
+<p>This website teaches real robotics projects with code and explanation.</p>
+</div>
+
+<!-- LINE FOLLOWER -->
+<div id="line" class="section">
+<h2>Line Follower Robot</h2>
+
+<div class="box">
+<b>Components:</b>
+<ul>
+<li>Arduino</li>
+<li>2 IR sensors</li>
+<li>Motor driver (L298N)</li>
+<li>2 DC motors</li>
+</ul>
+</div>
+
+<div class="box">
+<b>How it works:</b><br>
+IR sensors detect black line and guide the robot automatically.
+</div>
+
+<div class="box">
+<b>Steps:</b>
+<ol>
+<li>Attach motors to chassis</li>
+<li>Place IR sensors under robot</li>
+<li>Connect sensors to Arduino</li>
+<li>Connect motor driver</li>
+<li>Upload code</li>
+</ol>
+</div>
+
+<div class="box">
+<b>Arduino Code:</b>
+<pre>
+int leftSensor = 2;
+int rightSensor = 3;
+
+// Motor pins
+int m1 = 5;
+int m2 = 6;
+int m3 = 9;
+int m4 = 10;
+
+void setup() {
+ pinMode(leftSensor, INPUT);
+ pinMode(rightSensor, INPUT);
+
+ pinMode(m1, OUTPUT);
+ pinMode(m2, OUTPUT);
+ pinMode(m3, OUTPUT);
+ pinMode(m4, OUTPUT);
+}
+
+void forward(){
+ digitalWrite(m1, HIGH);
+ digitalWrite(m2, LOW);
+ digitalWrite(m3, HIGH);
+ digitalWrite(m4, LOW);
+}
+
+void turnLeft(){
+ digitalWrite(m1, LOW);
+ digitalWrite(m2, HIGH);
+ digitalWrite(m3, HIGH);
+ digitalWrite(m4, LOW);
+}
+
+void turnRight(){
+ digitalWrite(m1, HIGH);
+ digitalWrite(m2, LOW);
+ digitalWrite(m3, LOW);
+ digitalWrite(m4, HIGH);
+}
+
+void loop() {
+ int left = digitalRead(leftSensor);
+ int right = digitalRead(rightSensor);
+
+ if(left == 0 && right == 0){
+   forward();
+ }
+ else if(left == 0){
+   turnLeft();
+ }
+ else if(right == 0){
+   turnRight();
+ }
+}
+</pre>
+</div>
+
+</div>
+
+<!-- OBSTACLE -->
+<div id="obstacle" class="section">
+<h2>Obstacle Avoiding Robot</h2>
+
+<div class="box">
+<b>Components:</b>
+<ul>
+<li>Arduino</li>
+<li>Ultrasonic sensor (HC-SR04)</li>
+<li>Motor driver</li>
+<li>Motors</li>
+</ul>
+</div>
+
+<div class="box">
+<b>How it works:</b><br>
+Sensor measures distance. If object is close, robot turns.
+</div>
+
+<div class="box">
+<b>Steps:</b>
+<ol>
+<li>Mount ultrasonic sensor in front</li>
+<li>Connect trigger & echo pins</li>
+<li>Connect motors</li>
+<li>Upload code</li>
+</ol>
+</div>
+
+<div class="box">
+<b>Arduino Code:</b>
+<pre>
+int trig = 7;
+int echo = 8;
+
+void setup(){
+ pinMode(trig, OUTPUT);
+ pinMode(echo, INPUT);
+}
+
+void loop() {
+ digitalWrite(trig, LOW);
+ delayMicroseconds(2);
+ digitalWrite(trig, HIGH);
+ delayMicroseconds(10);
+ digitalWrite(trig, LOW);
+
+ long duration = pulseIn(echo, HIGH);
+ int distance = duration * 0.034 / 2;
+
+ if(distance < 10){
+   turnRight();
+ } else {
+   forward();
+ }
+}
+</pre>
+</div>
+
+</div>
+
+<!-- BLUETOOTH -->
+<div id="bluetooth" class="section">
+<h2>Bluetooth Controlled Car</h2>
+
+<div class="box">
+<b>Components:</b>
+<ul>
+<li>Arduino</li>
+<li>HC-05 Bluetooth module</li>
+<li>Motor driver</li>
+</ul>
+</div>
+
+<div class="box">
+<b>How it works:</b><br>
+Phone sends commands → Arduino moves robot.
+</div>
+
+<div class="box">
+<b>Arduino Code:</b>
+<pre>
+char data;
+
+void setup(){
+ Serial.begin(9600);
+}
+
+void loop() {
+ if(Serial.available()){
+   data = Serial.read();
+
+   if(data == 'F') forward();
+   if(data == 'B') back();
+   if(data == 'L') turnLeft();
+   if(data == 'R') turnRight();
+ }
+}
+</pre>
+</div>
+
+</div>
+
+<!-- OTHER PROJECTS -->
+<div id="others" class="section">
+<h2>More Projects (Ideas to Build)</h2>
+
+<div class="box">✔ Robot Arm (servo motors)</div>
+<div class="box">✔ Voice Control Robot</div>
+<div class="box">✔ Fire Fighting Robot</div>
+<div class="box">✔ Light Following Robot</div>
+<div class="box">✔ Maze Solver Robot</div>
+<div class="box">✔ Gesture Control Robot</div>
+<div class="box">✔ Pick & Place Robot</div>
+
+<p>You can expand these using same concepts!</p>
+</div>
+
+</body>
+</html>

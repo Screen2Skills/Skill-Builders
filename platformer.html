@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Build a 2D Platformer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --sidebar-bg: #1e293b;
+            --content-bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --code-bg: #0b0f19;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Sidebar Navigation */
+        .sidebar {
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .sidebar .difficulty {
+            font-size: 0.8rem;
+            color: #4ade80;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 300px;
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 3rem; /* Smooth offset when clicking sidebar links */
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Code Block Styling */
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .keyword { color: #ff79c6; }
+        .function { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        /* Quick Info Box */
+        .info-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>2D Platformer Mastery</h2>
+        <span class="difficulty">Beginner Track</span>
+        
+        <ul>
+            <li><a href="#step1" class="active">1. Project Setup</a></li>
+            <li><a href="#step2">2. Player Movement Script</a></li>
+            <li><a href="#step3">3. Configuring Tilemaps</a></li>
+            <li><a href="#step4">4. Adding Double Jump</a></li>
+        </ul>
+
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+    </nav>
+
+    <main class="main-content">
+        <h1>Building Your First 2D Platformer</h1>
+        <p class="intro-text">Welcome! In this tutorial, you'll script a functional 2D platformer character controller. You'll grasp horizontal movement mechanics, learn physics engine interaction vectors, and manage jump acceleration mechanics.</p>
+
+        <section id="step1">
+            <h3>1. Project Setup</h3>
+            <p>Before writing code, create a brand-new 2D engine file template. Ensure your project configuration is tailored specifically to a 2D workflow rather than a 3D environment layout.</p>
+            <div class="info-box">
+                <p><strong>Pro Tip:</strong> Always make sure your game gravity settings are configured to match fluid movement profiles before calibrating individual controller vectors.</p>
+            </div>
+        </section>
+
+        <section id="step2">
+            <h3>2. Player Movement Script</h3>
+            <p>Below is the modular core engine script template handling horizontal input logic alongside structural jump configurations:</p>
+            
+<pre><code><span class="comment">// Standard Player Controller Architecture Loop</span>
+<span class="keyword">void</span> <span class="function">Update</span>() {
+    <span class="keyword">float</span> moveInput = Input.<span class="function">GetAxis</span>(<span class="string">"Horizontal"</span>);
+    rb.velocity = <span class="keyword">new</span> Vector2(moveInput * speed, rb.velocity.y);
+
+    <span class="keyword">if</span> (Input.<span class="function">GetButtonDown</span>(<span class="string">"Jump"</span>) && isGrounded) {
+        rb.velocity = <span class="keyword">new</span> Vector2(rb.velocity.x, jumpForce);
+    }
+}</code></pre>
+            <p>Apply this code setup straight to your central character entity model, making sure to link your project's internal physical rigid-body data system accordingly.</p>
+        </section>
+
+        <section id="step3">
+            <h3>3. Configuring Tilemaps</h3>
+            <p>Utilize the engine grid painter interface to generate custom level layouts efficiently. Map out your floor structures, add interactive layers, and assign collision boundaries directly to the environments.</p>
+        </section>
+
+        <section id="step4">
+            <h3>4. Adding Double Jump</h3>
+            <p>To upgrade your movement configuration, track total active jumps globally inside your update loops. Reset this counter every single time the main player entity model safely registers an object-collision event directly with the floor layer.</p>
+        </section>
+    </main>
+
+    <script>
+        // Simple script to update active styling based on section scrolling
+        window.addEventListener('scroll', () => {
+            let fromTop = window.scrollY + 60;
+            const links = document.querySelectorAll('.sidebar a');
+            
+            document.querySelectorAll('section').forEach(section => {
+                if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                    links.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === section.getAttribute('id')) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

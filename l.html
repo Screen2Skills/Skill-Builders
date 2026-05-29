@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landscape Drawing Scope</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#38bdf8;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>🌄 Landscape Drawing Scope</h1>
+<p>Click each topic to explore</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('nature')"><h3>Nature Elements</h3></div>
+<div class="card" onclick="show('perspective')"><h3>Perspective</h3></div>
+<div class="card" onclick="show('depth')"><h3>Depth</h3></div>
+<div class="card" onclick="show('lighting')"><h3>Lighting</h3></div>
+<div class="card" onclick="show('composition')"><h3>Composition</h3></div>
+<div class="card" onclick="show('color')"><h3>Color Use</h3></div>
+<div class="card" onclick="show('creativity')"><h3>Creativity</h3></div>
+<div class="card" onclick="show('career')"><h3>Career</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+function show(t){
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="nature"){
+title.innerText="Nature Elements";
+content.innerText="Landscape art includes mountains, rivers, trees, skies, and natural environments.";
+}
+else if(t==="perspective"){
+title.innerText="Perspective";
+content.innerText="Perspective creates distance and realism in landscapes.";
+}
+else if(t==="depth"){
+title.innerText="Depth";
+content.innerText="Foreground, middle ground, and background add realism.";
+}
+else if(t==="lighting"){
+title.innerText="Lighting";
+content.innerText="Light defines time of day and mood in landscape art.";
+}
+else if(t==="composition"){
+title.innerText="Composition";
+content.innerText="Arrangement of elements creates balanced artwork.";
+}
+else if(t==="color"){
+title.innerText="Color Use";
+content.innerText="Natural colors bring life and realism to scenery.";
+}
+else if(t==="creativity"){
+title.innerText="Creativity";
+content.innerText="Artists can create imaginative landscapes beyond reality.";
+}
+else if(t==="career"){
+title.innerText="Career";
+content.innerText="Used in games, films, environment design, and concept art.";
+}
+}
+</script>
+
+</body>
+</html>

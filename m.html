@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comic & Manga Art Scope</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#f472b6;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>📖 Comic & Manga Art Scope</h1>
+<p>Click each topic to explore</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('panels')"><h3>Panel Design</h3></div>
+<div class="card" onclick="show('characters')"><h3>Characters</h3></div>
+<div class="card" onclick="show('expression')"><h3>Expressions</h3></div>
+<div class="card" onclick="show('story')"><h3>Storytelling</h3></div>
+<div class="card" onclick="show('angles')"><h3>Camera Angles</h3></div>
+<div class="card" onclick="show('inking')"><h3>Inking</h3></div>
+<div class="card" onclick="show('style')"><h3>Art Style</h3></div>
+<div class="card" onclick="show('career')"><h3>Career</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+
+function show(t){
+
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="panels"){
+title.innerText="Panel Design";
+content.innerText="Comics use panels to divide scenes and guide the reader through the story visually.";
+}
+
+else if(t==="characters"){
+title.innerText="Character Creation";
+content.innerText="Characters are designed with unique looks, outfits, and personalities.";
+}
+
+else if(t==="expression"){
+title.innerText="Expressions";
+content.innerText="Strong facial expressions help convey emotions clearly and dramatically.";
+}
+
+else if(t==="story"){
+title.innerText="Storytelling";
+content.innerText="Comic and manga art combines drawing with storytelling through sequences.";
+}
+
+else if(t==="angles"){
+title.innerText="Camera Angles";
+content.innerText="Different angles make scenes dynamic and interesting like movies.";
+}
+
+else if(t==="inking"){
+title.innerText="Inking";
+content.innerText="Inking defines outlines, shadows, and final details of drawings.";
+}
+
+else if(t==="style"){
+title.innerText="Art Style";
+content.innerText="Manga often uses bold lines, big eyes, and stylized proportions.";
+}
+
+else if(t==="career"){
+title.innerText="Career Scope";
+content.innerText="Careers include comic artist, manga creator, storyboard artist, and animator.";
+}
+
+}
+
+</script>
+
+</body>
+</html>

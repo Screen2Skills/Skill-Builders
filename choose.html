@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtSpark</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* NAV */
+nav{
+  position:absolute;
+  top:20px;
+  display:flex;
+  justify-content:center;
+  width:100%;
+}
+
+nav a{
+  color:#cbd5e1;
+  text-decoration:none;
+  margin:0 15px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#38bdf8;
+}
+
+/* MAIN CARD */
+.container{
+  text-align:center;
+  padding:50px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(0,0,0,0.5);
+  width:90%;
+  max-width:500px;
+}
+
+/* TITLE */
+h1{
+  font-size:42px;
+  margin-bottom:10px;
+  color:#38bdf8;
+}
+
+p{
+  margin-bottom:30px;
+  color:#cbd5f5;
+}
+
+/* BUTTON CONTAINER */
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* BASE BUTTON */
+.btn{
+  padding:15px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+  transition:0.3s;
+  display:block;
+}
+
+/* 2D BUTTON */
+.btn-2d{
+  background:#38bdf8;
+  color:black;
+}
+
+.btn-2d:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #38bdf8;
+}
+
+/* 3D BUTTON */
+.btn-3d{
+  background:#a78bfa;
+  color:black;
+}
+
+.btn-3d:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #a78bfa;
+}
+
+/* PIXEL BUTTON (FIXED + UNIQUE STYLE) */
+.btn-pixel{
+  background:#22c55e;
+  color:black;
+  border-radius:4px;
+  font-family:'Courier New', monospace;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  border:2px solid #000;
+  box-shadow:4px 4px 0px #0f172a;
+}
+
+.btn-pixel:hover{
+  transform:translate(-2px, -2px);
+  box-shadow:6px 6px 0px #0f172a;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:30px;
+  font-size:12px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="Home Index.html">Home</a>
+  <a href="mailto:screen2skills@gmail.com">Contact</a>
+</nav>
+
+<div class="container">
+  <h1>ArtSpark</h1>
+  <p>Create. Design. Explore.</p>
+
+  <div class="buttons">
+    <a href="pad.html" class="btn btn-2d">🎨 Go to 2D Drawing</a>
+    <a href="ws.html" class="btn btn-3d">🧊 Go to 3D Editor</a>
+    <a href="pixel.html" class="btn btn-pixel">🟩 Go to Pixel Art</a>
+  </div>
+
+  <div class="footer">
+    Built by You 🚀
+  </div>
+</div>
+
+</body>
+</html>

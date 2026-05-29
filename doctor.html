@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Robotics</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px;
+    background: #020617;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #22c55e;
+}
+
+/* Section */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Info box */
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #020617;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>
+    <h1>🏥 Medical Robotics</h1>
+    <p>How robots assist doctors and transform healthcare</p>
+</header>
+
+<section class="section">
+    <h2>Explore Medical Robots</h2>
+
+    <div class="container">
+
+        <div class="card" onclick="show('surgery')">
+            <h3>Surgical Robots</h3>
+            <p>Assist in precise operations</p>
+        </div>
+
+        <div class="card" onclick="show('diagnosis')">
+            <h3>Diagnosis Robots</h3>
+            <p>Help detect diseases</p>
+        </div>
+
+        <div class="card" onclick="show('rehab')">
+            <h3>Rehabilitation Robots</h3>
+            <p>Support patient recovery</p>
+        </div>
+
+        <div class="card" onclick="show('care')">
+            <h3>Patient Care Robots</h3>
+            <p>Assist nurses and patients</p>
+        </div>
+
+        <div class="card" onclick="show('tele')">
+            <h3>Telepresence Robots</h3>
+            <p>Remote doctor interaction</p>
+        </div>
+
+        <div class="card" onclick="show('future')">
+            <h3>Future of Medical Robotics</h3>
+            <p>Next-gen healthcare technology</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h2 id="title">Click a topic</h2>
+        <p id="content">Information will appear here.</p>
+    </div>
+</section>
+
+<script>
+
+function show(topic) {
+
+    let title = document.getElementById("title");
+    let content = document.getElementById("content");
+
+    if(topic === "surgery") {
+        title.innerText = "Surgical Robots";
+        content.innerText = "Surgical robots like the da Vinci system help doctors perform complex surgeries with high precision, smaller cuts, and faster recovery.";
+    }
+
+    else if(topic === "diagnosis") {
+        title.innerText = "Diagnosis Robots";
+        content.innerText = "AI-powered robots analyze medical data, scans, and reports to help detect diseases like cancer early and accurately.";
+    }
+
+    else if(topic === "rehab") {
+        title.innerText = "Rehabilitation Robots";
+        content.innerText = "Rehabilitation robots assist patients in physical therapy, helping them regain movement after injuries or strokes.";
+    }
+
+    else if(topic === "care") {
+        title.innerText = "Patient Care Robots";
+        content.innerText = "Care robots help nurses by delivering medicines, monitoring patients, and assisting elderly people in hospitals and homes.";
+    }
+
+    else if(topic === "tele") {
+        title.innerText = "Telepresence Robots";
+        content.innerText = "Telepresence robots allow doctors to communicate with patients remotely using cameras, screens, and mobility systems.";
+    }
+
+    else if(topic === "future") {
+        title.innerText = "Future of Medical Robotics";
+        content.innerText = "Future robots may perform fully automated surgeries, provide personalized treatment, and improve healthcare access worldwide.";
+    }
+}
+
+</script>
+
+</body>
+</html>

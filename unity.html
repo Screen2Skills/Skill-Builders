@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scratch Academy - Advanced Edition</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    display:flex;
+    height:100vh;
+    background:#121212;
+    color:#fff;
+}
+
+aside{
+    width:280px;
+    background:#1e1e1e;
+    border-right:1px solid #333;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    padding:20px;
+    font-weight:bold;
+    font-size:1.1rem;
+    border-bottom:1px solid #333;
+    background:#252525;
+}
+
+#menu {
+    overflow-y:auto;
+    flex:1;
+}
+
+.item{
+    padding:14px 20px;
+    cursor:pointer;
+    color:#aaa;
+    border-bottom:1px solid #252525;
+    font-size:0.9rem;
+    transition: background 0.2s, color 0.2s;
+}
+.item:hover{background:#333; color:#fff;}
+.active{background:#ff9f00;color:#000;font-weight:bold;}
+
+main{
+    flex:1;
+    padding:40px;
+    overflow-y:auto;
+}
+
+.content-wrapper {
+    max-width:900px;
+    margin:0 auto;
+}
+
+h1 { color: #ff9f00; border-bottom: 2px solid #333; padding-bottom: 10px; margin-top: 0; }
+h2 { color: #4cd964; margin-top: 30px; }
+p { line-height: 1.6; color: #ddd; }
+ul, ol { line-height: 1.8; color: #ddd; }
+code { background: #333; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #ff9f00; }
+
+.quiz{
+    margin-top:40px;
+    background:#1e1e1e;
+    padding:25px;
+    border-radius:8px;
+    border: 1px solid #333;
+}
+
+.option{
+    padding:14px;
+    margin-top:12px;
+    background:#2a2a2a;
+    cursor:pointer;
+    border-radius:6px;
+    border: 1px solid #444;
+    transition: background 0.2s;
+}
+.option:hover{background:#3a3a3a; border-color: #ff9f00;}
+
+/* State classes for locked answers */
+.option.disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.6;
+}
+.option.selected-correct {
+    background: rgba(76, 217, 100, 0.2) !important;
+    border-color: #4cd964 !important;
+    color: #4cd964;
+    font-weight: bold;
+}
+.option.selected-wrong {
+    background: rgba(255, 59, 48, 0.2) !important;
+    border-color: #ff3b30 !important;
+    color: #ff3b30;
+    font-weight: bold;
+}
+
+.feedback{
+    margin-top:20px;
+    padding:15px;
+    border-radius:6px;
+    display:none;
+    font-weight:bold;
+}
+.correct{background: rgba(76, 217, 100, 0.1); border: 1px solid #4cd964; color:#4cd964;}
+.wrong{background: rgba(255, 59, 48, 0.1); border: 1px solid #ff3b30; color:#ff3b30;}
+
+button, .btn-link{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    background:#ff9f00;
+    color:#000;
+    font-weight:bold;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:1rem;
+    margin-right: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+button:hover { background: #e08b00; }
+
+.btn-restart {
+    background: #4cd964;
+}
+.btn-restart:hover { background: #3db854; }
+
+/* SCRATCH BLUE BUTTON */
+.btn-scratch {
+    background: #4d97ff;
+    color: white;
+}
+.btn-scratch:hover { background: #3578e5; }
+
+</style>
+</head>
+
+<body>
+<nav>
+        <a href="index.html">HOME</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </nav>
+
+<aside>
+<div class="header">🧩 Scratch Academy</div>
+<div id="menu"></div>
+</aside>
+
+<main>
+<div class="content-wrapper">
+    <div id="content"></div>
+
+    <div class="quiz">
+    <h3>🧠 Module Quiz</h3>
+    <p id="question"></p>
+    <div id="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <div id="action-buttons">
+        <button id="next-btn" onclick="nextQuestion()">Next Question ➜</button>
+    </div>
+    </div>
+</div>
+</main>
+
+<script>
+
+/* LESSON DATA */
+const modules = [
+
+{
+title:"1. What is Scratch?",
+content:`
+<h1>Introduction to Scratch</h1>
+<p><strong>Scratch</strong> is a visual, block-based programming language developed by the MIT Media Lab. Instead of typing lines of text-based code (where a missing semicolon can break your entire program), Scratch utilizes color-coded, interlocking blocks that snap together like LEGO bricks.</p>
+
+<h2>Why Begin with Scratch?</h2>
+<p>Scratch eliminates the frustration of <em>syntax errors</em> (spelling or formatting mistakes) and allows you to focus purely on <strong>programming logic</strong>. It is widely used to teach fundamental computational concepts such as sequence, loops, variables, and event handling while giving you the tools to build interactive stories, animations, and complex games.</p>
+
+<h2>The Three Pillars of Scratch</h2>
+<ul>
+    <li><strong>The Stage:</strong> This is the rectangular presentation window (480 pixels wide by 360 pixels high) where your project comes to life. It acts as the theater screen displaying your graphics, backgrounds, and moving objects.</li>
+    <li><strong>Sprites:</strong> Sprites are the individual characters, items, or props inhabiting your project. Every sprite is independently customizable and contains its own unique set of scripts, sounds, and appearance frames (costumes).</li>
+    <li><strong>Blocks Panel:</strong> The coding toolbox containing pre-fabricated commands. These commands are separated into 9 primary functional categories (Motion, Looks, Sound, Events, Control, Sensing, Operators, Variables, and My Blocks) to keep your development workflow organized.</li>
+</ul>
+`,
+quiz:[
+{
+question:"What fundamental coding problem does Scratch eliminate for beginners?",
+options:[
+{text:"Syntax errors (typos and missing punctuation)",correct:true},
+{text:"Logical thinking requirement",correct:false}
+],
+explanation:"Because commands are pre-built interlocking blocks, it is physically impossible to create text-based syntax errors."
+},
+{
+question:"What are the dimensions of the Scratch Stage area?",
+options:[
+{text:"480 pixels wide by 360 pixels high",correct:true},
+{text:"1920 pixels wide by 1080 pixels high",correct:false}
+],
+explanation:"The standard Scratch canvas layout is locked to a 480x360 resolution grid."
+},
+{
+question:"What exactly is a 'Sprite' in the context of Scratch?",
+options:[
+{text:"An independent character, object, or item with its own code",correct:true},
+{text:"The main background color of the screen",correct:false}
+],
+explanation:"Sprites are the independent programming actors/objects that run individual logic scripts."
+}
+]
+},
+
+{
+title:"2. Motion Blocks & Coordinates",
+content:`
+<h1>Mastering Motion and Space</h1>
+<p>Motion blocks are the engine behind active gameplay. They control where a sprite sits on the screen, which direction it faces, and how it traverses the canvas. To master movement, you must first understand the <strong>Cartesian Coordinate System</strong> utilized by the Stage.</p>
+
+<h2>The X and Y Grid Layout</h2>
+<p>The Stage acts as a mathematical grid tracking positions across two axes:</p>
+<ul>
+    <li><strong>The X-Axis (Horizontal):</strong> Measures side-to-side positioning. The absolute center is <code>X: 0</code>. Moving to the far right increases X up to a maximum of <code>+240</code>, while moving to the far left decreases X down to a minimum of <code>-240</code>.</li>
+    <li><strong>The Y-Axis (Vertical):</strong> Measures up-and-down positioning. The center is <code>Y: 0</code>. Moving to the absolute top increases Y up to <code>+180</code>, while moving to the bottom drops down to <code>-180</code>.</li>
+</ul>
+
+<h2>Core Motion Paradigms</h2>
+<p>Scratch splits movement into two functional approaches:</p>
+<ul>
+    <li><strong>Relative Movement:</strong> Commands like <code>move (10) steps</code> push a sprite forward relative to whatever direction it is currently facing. Turning blocks change that internal rotational angle.</li>
+    <li><strong>Absolute Movement:</strong> Commands like <code>go to x: (0) y: (0)</code> or <code>glide (1) secs to x: (100) y: (50)</code> ignore a sprite's current direction, teleporting or smoothly panning it directly to fixed mathematical grid markers.</li>
+</ul>
+`,
+quiz:[
+{
+question:"What coordinate marks the absolute center of the Scratch Stage?",
+options:[
+{text:"X: 0, Y: 0",correct:true},
+{text:"X: 240, Y: 180",correct:false}
+],
+explanation:"The center point of the Cartesian plane is the origin marker at (0,0)."
+},
+{
+question:"If you change a sprite's X coordinate by -50, which way does it move?",
+options:[
+{text:"To the left",correct:true},
+{text:"Downwards",correct:false}
+],
+explanation:"Negative changes along the X-axis move an entity leftward horizontally."
+}
+]
+},
+
+{
+title:"3. Events (Start Logic)",
+content:`
+<h1>Events: Cause and Effect Logic</h1>
+<p>In computer programming, an <strong>Event</strong> is an action or occurrence detected by the program that acts as a trigger. In Scratch, Event blocks are Hat-shaped.</p>
+
+<h2>How Event-Driven Programming Works</h2>
+<p>Scratch scripts run asynchronously, meaning they sit quietly in computer memory doing absolutely nothing until their respective Event condition is met.</p>
+
+<h2>Crucial Event Varieties</h2>
+<ul>
+    <li><strong>When Green Flag Clicked:</strong> The universal initialization trigger.</li>
+    <li><strong>When Key Pressed:</strong> Listens to native hardware keyboard input.</li>
+    <li><strong>Broadcast System:</strong> An advanced internal message routing network.</li>
+</ul>
+`,
+quiz:[
+{
+question:"What is the purpose of the 'Broadcast' system in Scratch?",
+options:[
+{text:"To allow sprites to send hidden messaging signals to other sprites",correct:true},
+{text:"To play live stream video files",correct:false}
+],
+explanation:"Broadcast blocks act as message passing tools, sending triggers between isolated objects."
+},
+{
+question:"Which block serves as the standard 'Game Start' trigger?",
+options:[
+{text:"When green flag clicked",correct:true},
+{text:"When backdrop switches",correct:false}
+],
+explanation:"The green flag is universally utilized to initialize game states and boot applications."
+}
+]
+},
+
+{
+title:"4. Control Blocks & Loops",
+content:`
+<h1>Control Flow and Loops</h1>
+<p>Programs are fundamentally execution pathways. <strong>Control Blocks</strong> give you the power to manipulate this path.</p>
+
+<h2>The Power of Iteration (Loops)</h2>
+<ul>
+    <li><strong>Repeat [X] Loop:</strong> Processes the inside scripts exactly X times.</li>
+    <li><strong>Forever Loop:</strong> An infinite loop that handles persistent operations like physics tracking.</li>
+</ul>
+
+<h2>Conditional Logic (If / Then)</h2>
+<p>The <code>if [Condition] then</code> block contains a hexagonal void. If the evaluation inside is true, the program ventures inward.</p>
+`,
+quiz:[
+{
+question:"What happens to code snapped directly underneath a 'Forever' loop?",
+options:[
+{text:"It will never execute",correct:true},
+{text:"It executes at the same time",correct:false}
+],
+explanation:"An infinite loop completely traps execution flow inside itself; nothing directly beneath it can ever be reached."
+},
+{
+question:"What shape are conditional input arguments?",
+options:[
+{text:"Hexagonal",correct:true},
+{text:"Circular",correct:false}
+],
+explanation:"Hexagonal paths signify Boolean expressions that resolve exclusively to a True or False evaluation."
+}
+]
+},
+
+{
+title:"5. Looks & Sound",
+content:`
+<h1>Visual Polish and Audio</h1>
+<p>Logic handles mechanics, but <strong>Looks and Sound</strong> blocks provide the critical sensory feedback.</p>
+
+<h2>Looks Architecture</h2>
+<p>By leveraging the <code>next costume</code> command within a looping script, you cycle static poses rapidly to create animation.</p>
+
+<h2>Sound Pipeline</h2>
+<ul>
+    <li><strong>Start Sound:</strong> Launches audio track immediately and doesn't wait (Asynchronous).</li>
+    <li><strong>Play Sound Until Done:</strong> Freezes the execution thread until the audio finishes (Synchronous).</li>
+</ul>
+`,
+quiz:[
+{
+question:"How does a digital animation cycle operate in Scratch?",
+options:[
+{text:"By cycling through vector image costumes inside a loop",correct:true},
+{text:"By deleting and re-spawning sprites",correct:false}
+],
+explanation:"Swapping graphical costume keyframes in succession generates the illusion of real animation."
+},
+{
+question:"What happens to script progression when you call 'Start Sound'?",
+options:[
+{text:"The audio begins playing, and the script moves immediately to the next block",correct:true},
+{text:"The code pauses until the sound finishes",correct:false}
+],
+explanation:"Start Sound triggers audio asynchronously, letting subsequent code run immediately parallel to the playback."
+}
+]
+},
+
+{
+title:"6. Sensing (Interactivity)",
+content:`
+<h1>Sensing: Interactive Input Channels</h1>
+<p><strong>Sensing Blocks</strong> serve as data receptors, letting your scripts query external parameters and user inputs.</p>
+
+<h2>Collision Physics Logic</h2>
+<ul>
+    <li><code>touching [SpriteName]?</code>: Detects if boundaries overlap.</li>
+    <li><code>touching color [#4cd964]?</code>: Evaluates if a sprite touches a specific color on screen.</li>
+</ul>
+
+<p>Sensing blocks monitor real-world hardware inputs like mouse buttons and keyboard keys.</p>
+`,
+quiz:[
+{
+question:"Why is the 'Touching Color' block useful in building maze games?",
+options:[
+{text:"It lets you detect when a sprite hits custom colored boundary walls",correct:true},
+{text:"It permanently alters the background",correct:false}
+],
+explanation:"It tracks color bounds, allowing easy collision logic mapping against custom drawn maze walls."
+},
+{
+question:"What binary data value does a sensing block return?",
+options:[
+{text:"True or False (Boolean)",correct:true},
+{text:"A string containing the name",correct:false}
+],
+explanation:"Hexagonal logic query blocks return binary Boolean values: either True or False."
+}
+]
+},
+
+{
+title:"7. Variables & Math Operators",
+content:`
+<h1>Data Structures and Math</h1>
+<p>This is managed by combining <strong>Variables</strong> (memory) with <strong>Operators</strong> (math).</p>
+
+<h2>Variables</h2>
+<ul>
+    <li><strong>Initialization:</strong> Running <code>set [Score] to (0)</code> at the start ensures a clean playthrough.</li>
+    <li><strong>Modification:</strong> <code>change [Score] by (1)</code> pulls the data and updates it.</li>
+</ul>
+
+<h2>Operators</h2>
+<p>The <code>pick random (1) to (10)</code> block injects unexpected behavior into games.</p>
+`,
+quiz:[
+{
+question:"What does the phrase 'variable initialization' mean?",
+options:[
+{text:"Setting a variable to its default starting value at launch",correct:true},
+{text:"Creating a new variable name",correct:false}
+],
+explanation:"Initialization establishes clear baseline start values (like Score = 0) right when a project resets."
+},
+{
+question:"Which block would you select to randomize game target positions?",
+options:[
+{text:"Pick Random block",correct:true},
+{text:"Equals comparison block",correct:false}
+],
+explanation:"The Pick Random operator yields randomized numerical outcomes within defined bounds."
+}
+]
+},
+
+{
+title:"8. My Blocks (Functions)",
+content:`
+<h1>My Blocks: Custom Functions</h1>
+<p>The pink <strong>My Blocks</strong> category allows you to build custom shortcuts, known as <strong>Functions</strong>.</p>
+
+<h2>How Functions Work</h2>
+<p>Click <em>"Make a Block"</em> to create a <code>define</code> block. This houses a sequence that can be triggered multiple times using just one block.</p>
+
+<h2>Advanced Parameters</h2>
+<p>You can add dynamic options to your custom blocks called <strong>Inputs</strong>. This allows the same script to act differently each time it is used.</p>
+`,
+quiz:[
+{
+question:"What major issue do 'My Blocks' resolve?",
+options:[
+{text:"Redundant code replication (copying scripts)",correct:true},
+{text:"The inability to move left",correct:false}
+],
+explanation:"Custom blocks allow developers to package repetitive scripts into neat, reusable functional structures."
+},
+{
+question:"Which block shape is generated automatically to house your custom code?",
+options:[
+{text:"A pink 'Define' Hat Block",correct:true},
+{text:"A green triangular slot",correct:false}
+],
+explanation:"The setup spawns a 'Define' Hat Block, which acts as the operational headquarters for your custom script."
+}
+]
+},
+
+{
+title:"9. Build Your First Game",
+content:`
+<h1>Capstone: The Game Loop</h1>
+<p>A <strong>Game Loop</strong> executes repeatedly inside a <code>forever</code> structure to handle three core phases:</p>
+<ol>
+    <li><strong>Input Check:</strong> Listening for keyboard/mouse commands.</li>
+    <li><strong>State Update:</strong> Adjusting coordinate positions.</li>
+    <li><strong>Collision Resolution:</strong> Responding to contact with items or enemies.</li>
+</ol>
+
+<p>Use the link below after the quiz to open the Scratch Workspace and start building!</p>
+`,
+quiz:[
+{
+question:"What are the three phases of a structured Game Loop?",
+options:[
+{text:"Input checking, state updates, and collision resolution",correct:true},
+{text:"Costume drawing, recording, and compiling",correct:false}
+],
+explanation:"A professional loop continuously captures hardware instructions, moves positions, and calculates collision penalties."
+},
+{
+question:"Why do we combine Sensing inside a Forever loop for steering?",
+options:[
+{text:"To ensure the game checks for keyboard presses continuously",correct:true},
+{text:"To force the player character to move without stopping",correct:false}
+],
+explanation:"Without an enclosing loop, the application would check the keyboard input exactly once during launch and never look at it again."
+}
+]
+}
+
+];
+
+
+/* STATE */
+let currentModule = 0;
+let currentQuestion = 0;
+let answerSelected = false;
+
+
+/* MENU */
+function renderMenu(){
+    const menu=document.getElementById("menu");
+    menu.innerHTML="";
+
+    modules.forEach((m,i)=>{
+        const div=document.createElement("div");
+        div.className="item "+(i===currentModule?"active":"");
+        div.innerText=m.title;
+
+        div.onclick=()=>{
+            currentModule=i;
+            currentQuestion=0;
+            loadModule();
+        };
+
+        menu.appendChild(div);
+    });
+}
+
+
+/* LOAD MODULE */
+function loadModule(){
+    renderMenu();
+    const m=modules[currentModule];
+    document.getElementById("content").innerHTML=`<h1>${m.title}</h1>${m.content}`;
+    loadQuestion();
+    document.querySelector("main").scrollTop = 0;
+}
+
+
+/* LOAD QUESTION */
+function loadQuestion(){
+    answerSelected = false;
+    const q=modules[currentModule].quiz[currentQuestion];
+
+    document.getElementById("question").innerText=`Q${currentQuestion+1}: ${q.question}`;
+
+    const optBox=document.getElementById("options");
+    optBox.innerHTML="";
+
+    q.options.forEach((opt, index)=>{
+        const div=document.createElement("div");
+        div.className="option";
+        div.innerText=opt.text;
+        div.id = "opt-" + index;
+        div.onclick=()=>checkAnswer(opt.correct, q.explanation, index);
+        optBox.appendChild(div);
+    });
+
+    document.getElementById("feedback").style.display="none";
+    document.getElementById("action-buttons").innerHTML = `<button id="next-btn" onclick="nextQuestion()">Next Question ➜</button>`;
+}
+
+
+/* CHECK & LOCK */
+function checkAnswer(correct, explanation, selectedIndex){
+    if(answerSelected) return;
+    answerSelected = true;
+
+    const q=modules[currentModule].quiz[currentQuestion];
+    q.options.forEach((opt, index) => {
+        const optionDiv = document.getElementById("opt-" + index);
+        optionDiv.classList.add("disabled");
+        if(index === selectedIndex) {
+            optionDiv.classList.add(correct ? "selected-correct" : "selected-wrong");
+        }
+    });
+
+    const fb=document.getElementById("feedback");
+    fb.style.display="block";
+    fb.className="feedback " + (correct ? "correct" : "wrong");
+    fb.innerText=(correct ? "✅ Correct! " : "❌ Incorrect. ") + explanation;
+}
+
+
+/* NEXT QUESTION OR END MODULE */
+function nextQuestion(){
+    if(!answerSelected) {
+        alert("Please select an answer before continuing!");
+        return;
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion < modules[currentModule].quiz.length){
+        loadQuestion();
+    }else{
+        document.getElementById("question").innerText="🎉 Module Complete!";
+        document.getElementById("options").innerHTML="";
+        document.getElementById("feedback").style.display="none";
+        
+        let buttonsHTML = `<button class="btn-restart" onclick="restartQuiz()">🔄 Restart Quiz</button>`;
+        
+        // ADD SCRATCH LINK ONLY ON THE LAST MODULE
+        if(currentModule === modules.length - 1) {
+            buttonsHTML += `<a href="https://scratch.mit.edu/projects/editor/" target="_blank" class="btn-link btn-scratch">🚀 Open Scratch Workspace</a>`;
+        }
+        
+        document.getElementById("action-buttons").innerHTML = buttonsHTML;
+    }
+}
+
+
+/* RESTART */
+function restartQuiz(){
+    currentQuestion = 0;
+    loadQuestion();
+}
+
+
+/* START */
+loadModule();
+
+</script>
+
+</body>
+</html>

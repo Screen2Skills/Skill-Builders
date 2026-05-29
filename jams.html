@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Game Jams Directory</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #a855f7; /* Vibrant Purple for Game Jams */
+            --accent-hover: #c084fc;
+            --border-color: #334155;
+            --gmtk-color: #facc15;
+            --ld-color: #ff79c6;
+            --ggj-color: #38bdf8;
+            --mini-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-hover);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(to right, #f8fafc, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Jams Stack Layout */
+        .jams-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .jam-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .jam-card:hover {
+            transform: translateY(-2px);
+            border-color: #475569;
+        }
+
+        /* Left Column Details */
+        .jam-details h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .jam-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .jam-meta span strong {
+            color: var(--text-main);
+        }
+
+        .jam-details p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .rules-list li::before {
+            content: "✦";
+            color: var(--accent);
+        }
+
+        /* Right Column Action Panel */
+        .jam-action-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .schedule-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .schedule-date {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .external-btn {
+            background-color: var(--accent);
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.85rem;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        /* Individual Custom Brand Accent Colors */
+        .jam-card.gmtk { border-left: 5px solid var(--gmtk-color); }
+        .jam-card.gmtk .external-btn { background-color: var(--gmtk-color); }
+        
+        .jam-card.ludum { border-left: 5px solid var(--ld-color); }
+        .jam-card.ludum .external-btn { background-color: var(--ld-color); }
+        
+        .jam-card.global { border-left: 5px solid var(--ggj-color); }
+        .jam-card.global .external-btn { background-color: var(--ggj-color); }
+        
+        .jam-card.mini { border-left: 5px solid var(--mini-color); }
+        .jam-card.mini .external-btn { background-color: var(--mini-color); }
+
+        .external-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .jam-card { grid-template-columns: 1fr; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="./index.html" class="back-link">← Back to Main Dashboard</a>
+        
+        <header>
+            <h1>Global Game Jams</h1>
+            <p>Ready to put your learning into practice? These are the absolute best real-world game development hackathons running throughout the year. Pick one, team up, and build a game!</p>
+        </header>
+
+        <div class="jams-list">
+
+            <div class="jam-card gmtk">
+                <div class="jam-details">
+                    <h2>GMTK Game Jam</h2>
+                    <div class="jam-meta">
+                        <span>Host: <strong>Game Maker's Toolkit</strong></span>
+                        <span>Platform: <strong>Itch.io</strong></span>
+                        <span>Type: <strong>Online Only</strong></span>
+                    </div>
+                    <p>Hosted by game design critic Mark Brown, this is one of the single largest community game jams on earth. The event focuses heavily on game design cleverness, introducing a restriction that forces you to think outside the box.</p>
+                    <ul class="rules-list">
+                        <li>Strict 48-hour development window</li>
+                        <li>Themes target game design logic over aesthetic flashiness</li>
+                        <li>Massive community feedback loop with thousands of players</li>
+                    </ul>
+                </div>
+                <div class="jam-action-panel">
+                    <span class="schedule-title">Next Event</span>
+                    <span class="schedule-date">Annual (Summer)</span>
+                    <a href="https://itch.io/jam/gmtk-jam" target="_blank" class="external-btn">View on Itch.io →</a>
+                </div>
+            </div>
+
+            <div class="jam-card ludum">
+                <div class="jam-details">
+                    <h2>Ludum Dare</h2>
+                    <div class="jam-meta">
+                        <span>Host: <strong>Mike Kasprzak</strong></span>
+                        <span>Platform: <strong>LDJam.com</strong></span>
+                        <span>Type: <strong>Online Only</strong></span>
+                    </div>
+                    <p>Operating continuously since 2002, Ludum Dare is an industry staple. It serves as a fantastic proving ground for creators looking to establish structured portfolio tracks or explore raw engine architectures.</p>
+                    <ul class="rules-list">
+                        <li>"The Compo": 48 hours, completely solo, source code must be public</li>
+                        <li>"The Jam": 72 hours, teams allowed, pre-made assets allowed</li>
+                        <li>Highly organized community rating metrics across 8 categories</li>
+                    </ul>
+                </div>
+                <div class="jam-action-panel">
+                    <span class="schedule-title">Next Event</span>
+                    <span class="schedule-date">Every April & October</span>
+                    <a href="https://ldjam.com/" target="_blank" class="external-btn">Join Challenge →</a>
+                </div>
+            </div>
+
+            <div class="jam-card global">
+                <div class="jam-details">
+                    <h2>Global Game Jam (GGJ)</h2>
+                    <div class="jam-meta">
+                        <span>Host: <strong>GGJ Inc.</strong></span>
+                        <span>Platform: <strong>GlobalGameJam.org</strong></span>
+                        <span>Type: <strong>In-Person Locations + Online</strong></span>
+                    </div>
+                    <p>The world's largest collaborative hackathon event. GGJ takes place simultaneously across hundreds of physical locations worldwide—like universities, offices, and studios—where developers meet face-to-face to innovate.</p>
+                    <ul class="rules-list">
+                        <li>48 hours, non-competitive, focused on collaboration</li>
+                        <li>Excellent for networking locally with regional developers</li>
+                        <li>Secret theme announced simultaneously around the globe</li>
+                    </ul>
+                </div>
+                <div class="jam-action-panel">
+                    <span class="schedule-title">Next Event</span>
+                    <span class="schedule-date">Every January</span>
+                    <a href="https://globalgamejam.org/" target="_blank" class="external-btn">Find Local Site →</a>
+                </div>
+            </div>
+
+            <div class="jam-card mini">
+                <div class="jam-details">
+                    <h2>Mini Jam</h2>
+                    <div class="jam-meta">
+                        <span>Host: <strong>Mini Jam Community</strong></span>
+                        <span>Platform: <strong>Itch.io</strong></span>
+                        <span>Type: <strong>Online Only</strong></span>
+                    </div>
+                    <p>Don't want to wait months for the big events? Mini Jam runs like clockwork multiple times a month. It is perfectly tuned for students because every single event features both a creative Theme and a strict design Limitation.</p>
+                    <ul class="rules-list">
+                        <li>72-hour weekend schedule (Friday to Monday)</li>
+                        <li>Mandatory limitation (e.g. "Only 3 colors", "Controls must reverse")</li>
+                        <li>A welcoming, lower-stress environment designed for beginners</li>
+                    </ul>
+                </div>
+                <div class="jam-action-panel">
+                    <span class="schedule-title">Next Event</span>
+                    <span class="schedule-date">Every 2 Weeks</span>
+                    <a href="https://itch.io/jams/search?q=mini+jam" target="_blank" class="external-btn">See Current Jam →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

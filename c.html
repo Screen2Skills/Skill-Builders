@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cartoon & Anime Scope</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#a78bfa;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>🎭 Cartoon & Anime Scope</h1>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('style')"><h3>Style</h3></div>
+<div class="card" onclick="show('characters')"><h3>Characters</h3></div>
+<div class="card" onclick="show('expression')"><h3>Expressions</h3></div>
+<div class="card" onclick="show('story')"><h3>Storytelling</h3></div>
+<div class="card" onclick="show('design')"><h3>Design</h3></div>
+<div class="card" onclick="show('animation')"><h3>Animation</h3></div>
+<div class="card" onclick="show('creativity')"><h3>Creativity</h3></div>
+<div class="card" onclick="show('career')"><h3>Career</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+function show(t){
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="style"){
+title.innerText="Art Style";
+content.innerText="Uses exaggerated features and stylized designs.";
+}
+else if(t==="characters"){
+title.innerText="Character Design";
+content.innerText="Characters are unique with personality and identity.";
+}
+else if(t==="expression"){
+title.innerText="Expressions";
+content.innerText="Strong emotions shown through facial exaggeration.";
+}
+else if(t==="story"){
+title.innerText="Storytelling";
+content.innerText="Used in comics, anime, and visual storytelling.";
+}
+else if(t==="design"){
+title.innerText="Design Skills";
+content.innerText="Includes costume, pose, and character creation.";
+}
+else if(t==="animation"){
+title.innerText="Animation";
+content.innerText="Cartoon art is used in animated movies and series.";
+}
+else if(t==="creativity"){
+title.innerText="Creativity";
+content.innerText="Highly imaginative and flexible art style.";
+}
+else if(t==="career"){
+title.innerText="Career";
+content.innerText="Jobs in animation, comics, gaming, and media.";
+}
+}
+</script>
+
+</body>
+</html>

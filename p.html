@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portrait Art Scope</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#f43f5e;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>👤 Portrait Art Scope</h1>
+<p>Click each topic to explore</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('proportion')"><h3>Proportions</h3></div>
+<div class="card" onclick="show('features')"><h3>Facial Features</h3></div>
+<div class="card" onclick="show('expression')"><h3>Expressions</h3></div>
+<div class="card" onclick="show('shading')"><h3>Shading</h3></div>
+<div class="card" onclick="show('realism')"><h3>Realism</h3></div>
+<div class="card" onclick="show('emotion')"><h3>Emotion</h3></div>
+<div class="card" onclick="show('career')"><h3>Career</h3></div>
+<div class="card" onclick="show('practice')"><h3>Practice</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+
+function show(t){
+
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="proportion"){
+title.innerText="Face Proportions";
+content.innerText="Understanding correct placement of eyes, nose, and mouth is essential for accurate portraits.";
+}
+
+else if(t==="features"){
+title.innerText="Facial Features";
+content.innerText="Each feature like eyes, lips, and nose must be studied carefully for realistic drawing.";
+}
+
+else if(t==="expression"){
+title.innerText="Expressions";
+content.innerText="Expressions show emotions like happiness, anger, and sadness through facial movement.";
+}
+
+else if(t==="shading"){
+title.innerText="Shading";
+content.innerText="Shading gives depth and structure to the face using light and shadow.";
+}
+
+else if(t==="realism"){
+title.innerText="Realism";
+content.innerText="Realistic portraits focus on details like skin texture, lighting, and proportions.";
+}
+
+else if(t==="emotion"){
+title.innerText="Emotion in Art";
+content.innerText="Portraits communicate feelings and personality through subtle artistic choices.";
+}
+
+else if(t==="career"){
+title.innerText="Career Scope";
+content.innerText="Portrait artists work in commissions, digital art, and fine art industries.";
+}
+
+else if(t==="practice"){
+title.innerText="Practice";
+content.innerText="Regular practice improves accuracy, observation, and drawing speed.";
+}
+
+}
+
+</script>
+
+</body>
+</html>

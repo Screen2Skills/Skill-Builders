@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defence Robotics</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0f0d;
+    color: white;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px;
+    background: #020617;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #ef4444;
+}
+
+/* Section */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Info box */
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #020617;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>
+    <h1>🛡️ Defence Robotics</h1>
+    <p>Military and surveillance robots for safety and security</p>
+</header>
+
+<section class="section">
+    <h2>Explore Defence Robots</h2>
+
+    <div class="container">
+
+        <div class="card" onclick="show('drones')">
+            <h3>Surveillance Drones</h3>
+            <p>Monitor areas from the sky</p>
+        </div>
+
+        <div class="card" onclick="show('ground')">
+            <h3>Ground Robots</h3>
+            <p>Operate in dangerous zones</p>
+        </div>
+
+        <div class="card" onclick="show('bomb')">
+            <h3>Bomb Disposal Robots</h3>
+            <p>Handle explosives safely</p>
+        </div>
+
+        <div class="card" onclick="show('naval')">
+            <h3>Naval Robots</h3>
+            <p>Underwater surveillance systems</p>
+        </div>
+
+        <div class="card" onclick="show('ai')">
+            <h3>AI Surveillance</h3>
+            <p>Smart monitoring systems</p>
+        </div>
+
+        <div class="card" onclick="show('future')">
+            <h3>Future Defence Tech</h3>
+            <p>Next-gen robotic systems</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h2 id="title">Click a topic</h2>
+        <p id="content">Information will appear here.</p>
+    </div>
+</section>
+
+<script>
+
+function show(topic) {
+
+    let title = document.getElementById("title");
+    let content = document.getElementById("content");
+
+    if(topic === "drones") {
+        title.innerText = "Surveillance Drones";
+        content.innerText = "Drones are used by the military to monitor borders, track movements, and gather real-time information from the sky.";
+    }
+
+    else if(topic === "ground") {
+        title.innerText = "Ground Robots";
+        content.innerText = "Ground robots are used in risky environments to carry equipment, scout areas, and assist soldiers without putting human lives in danger.";
+    }
+
+    else if(topic === "bomb") {
+        title.innerText = "Bomb Disposal Robots";
+        content.innerText = "These robots safely detect and deactivate explosives, reducing risk for human bomb disposal teams.";
+    }
+
+    else if(topic === "naval") {
+        title.innerText = "Naval Robots";
+        content.innerText = "Underwater robots explore oceans, detect mines, and perform surveillance in deep and dangerous waters.";
+    }
+
+    else if(topic === "ai") {
+        title.innerText = "AI Surveillance";
+        content.innerText = "AI systems analyze video feeds, detect unusual activity, and improve security using intelligent monitoring technologies.";
+    }
+
+    else if(topic === "future") {
+        title.innerText = "Future Defence Robotics";
+        content.innerText = "Future systems may include fully autonomous robots, improved surveillance networks, and advanced rescue operations during conflicts.";
+    }
+}
+
+</script>
+
+</body>
+</html>

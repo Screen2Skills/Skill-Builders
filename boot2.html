@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Dev Boot</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at top,#0b1020,#020617);
+    color:#a78bfa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    text-align:center;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    backdrop-filter:blur(10px);
+}
+
+h1{color:#a78bfa;}
+
+.bar{
+    width:280px;
+    height:6px;
+    background:#111827;
+    border-radius:20px;
+    margin:20px auto;
+    overflow:hidden;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee);
+    transition:0.3s;
+}
+
+.log{
+    font-size:0.85rem;
+    opacity:0.8;
+    height:110px;
+    overflow:hidden;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎮 Game Engine Booting</h1>
+
+    <div class="bar">
+        <div class="fill" id="fill"></div>
+    </div>
+
+    <div class="log" id="log"></div>
+</div>
+
+<script>
+const logs=[
+"Initializing physics engine...",
+"Loading rendering pipeline...",
+"Compiling shaders...",
+"Connecting input system...",
+"Building world assets...",
+"Game engine ready ✔"
+];
+
+let i=0,p=0;
+
+function run(){
+    if(i<logs.length){
+        document.getElementById("log").innerHTML+=">> "+logs[i]+"<br>";
+        p+=100/logs.length;
+        document.getElementById("fill").style.width=p+"%";
+        i++;
+        setTimeout(run,700);
+    }else{
+        setTimeout(()=>location.href="loading3.html",800);
+    }
+}
+run();
+</script>
+
+</body>
+</html>

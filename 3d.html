@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: 3D Shooter Mechanics</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --sidebar-bg: #1e293b;
+            --content-bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #facc15; /* Yellow Accent for Intermediate Track */
+            --code-bg: #0b0f19;
+            --border-color: #334155;
+        }
+        /* [Copy the identical CSS rules from platformer.html to keep design consistency] */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; min-height: 100vh; }
+        .sidebar { width: 300px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); padding: 2rem 1.5rem; position: fixed; height: 100vh; overflow-y: auto; }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .sidebar .difficulty { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; font-weight: bold; margin-bottom: 2rem; display: block; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 1rem; }
+        .sidebar a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; display: block; }
+        .sidebar a:hover, .sidebar a.active { color: var(--accent); font-weight: 600; }
+        .back-btn { display: inline-block; margin-top: 2rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+        .main-content { margin-left: 300px; padding: 3rem; max-width: 900px; width: 100%; }
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .intro-text { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.8; }
+        section { margin-bottom: 4rem; scroll-margin-top: 3rem; }
+        h3 { font-size: 1.6rem; margin-bottom: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; }
+        pre { background-color: var(--code-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin-bottom: 1.5rem; }
+        code { font-family: monospace; color: #e2e8f0; }
+        .keyword { color: #ff79c6; }
+        .function { color: #50fa7b; }
+        .info-box { background: rgba(250, 204, 21, 0.05); border-left: 4px solid var(--accent); padding: 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>3D Arena Shooter</h2>
+        <span class="difficulty">Intermediate Track</span>
+        <ul>
+            <li><a href="#step1" class="active">1. 3D Camera Controls</a></li>
+            <li><a href="#step2">2. Raycast Shooting System</a></li>
+            <li><a href="#step3">3. Creating AI Spawners</a></li>
+        </ul>
+        <a href="index3.html" class="back-btn">← Back to Dashboard</a>
+    </nav>
+
+    <main class="main-content">
+        <h1>Programming Raycasting and 3D Mechanics</h1>
+        <p class="intro-text">This course segment transitions into dimensional depth. You'll program 3D coordinate vector spaces, construct raycast bullet tracers, and structure dynamic target system triggers.</p>
+
+        <section id="step1">
+            <h3>1. 3D Camera Controls</h3>
+            <p>Lock your user view cursor completely within the viewport context and capture relative multi-axis input values to orient the camera smoothly over time.</p>
+        </section>
+
+        <section id="step2">
+            <h3>2. Raycast Shooting System</h3>
+            <p>Instead of spawning moving bullet meshes, we determine instantly if a shot hit its target from the viewport's center direction using a line trace:</p>
+<pre><code><span class="keyword">void</span> <span class="function">ShootWeapon</span>() {
+    RaycastHit hit;
+    <span class="keyword">if</span> (Physics.<span class="function">Raycast</span>(playerCam.transform.position, playerCam.transform.forward, <span class="keyword">out</span> hit, range)) {
+        Target target = hit.transform.<span class="function">GetComponent</span>&lt;Target&gt;();
+        <span class="keyword">if</span> (target != <span class="keyword">null</span>) {
+            target.<span class="function">TakeDamage</span>(damage);
+        }
+    }
+}</code></pre>
+        </section>
+
+        <section id="step3">
+            <h3>3. Creating AI Spawners</h3>
+            <p>Write an automated tracking loop that generates simple enemy meshes in specific world coordinate spots once game counters cross design target boundaries.</p>
+        </section>
+    </main>
+
+</body>
+</html>

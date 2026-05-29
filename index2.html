@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arts Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at top, #1e293b, #0f172a);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(10px);
+    position:sticky;
+    top:0;
+    z-index:10;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav h1{
+    color:#fb7185;
+    font-size:1.4rem;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#fb7185;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:90px 20px 60px;
+}
+
+.hero h2{
+    font-size:3.2rem;
+    color:#fb7185;
+    text-shadow:0 0 20px rgba(251,113,133,0.3);
+}
+
+.hero p{
+    margin-top:10px;
+    opacity:0.8;
+    font-size:1.1rem;
+}
+
+/* CARDS */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding:22px;
+    border-radius:18px;
+    transition:0.35s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+/* ✅ FIX: don't block clicks */
+.card::before{
+    content:'';
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle, rgba(251,113,133,0.15), transparent 60%);
+    transform: rotate(25deg);
+    pointer-events:none;
+}
+
+.card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:0 15px 40px rgba(251,113,133,0.2);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#fda4af;
+}
+
+.card p{
+    opacity:0.85;
+    margin-bottom:15px;
+}
+
+.card a{
+    color:#fb7185;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* FLOAT BUTTON */
+.art-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background: linear-gradient(135deg, #fb7185, #f472b6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2rem;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(251,113,133,0.6);
+    transition:0.3s;
+    z-index:100;
+}
+
+.art-btn:hover{
+    transform:scale(1.1) rotate(10deg);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>🎨 Screen to ARTS</h1>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h2>Arts World</h2>
+    <p>Imagine. Create. Express your inner creativity 🎨</p>
+</section>
+
+<section class="container">
+
+    <div class="card">
+        <h3>Scope of Arts</h3>
+        <p>Explore careers in design, painting, animation & creativity.</p>
+        <a href="scope2.html">Learn More →</a>
+    </div>
+
+    <div class="card">
+        <h3>Learning Arts</h3>
+        <p>Start drawing, sketching, and digital art from basics.</p>
+        <a href="laern2.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>Art Projects</h3>
+        <p>Create beautiful posters, sketches, and digital artworks.</p>
+        <a href="arts.html">View Projects →</a>
+    </div>
+
+    <div class="card">
+        <h3>Art Tutorials</h3>
+        <p>Easy step-by-step guides for beginners and artists.</p>
+        <a href="project2.html">Watch Tutorials →</a>
+    </div>
+
+    <div class="card">
+        <h3>Art Competitions</h3>
+        <p>Join global contests and showcase your creativity.</p>
+        <a href="coms.html">Join Now →</a>
+    </div>
+
+</section>
+
+<div class="art-btn" onclick="openAI()">🎨</div>
+
+<script>
+window.UNCLOSEAI_SYSTEM_PROMPT = `
+You are an Arts AI tutor.
+Only answer topics related to drawing, painting, sketching, digital art, MANGA art, design, creativity, art history, and art careers.
+If user asks outside topic, say:
+"I only help with arts topics. Ask me about drawing, painting, design, or creativity."
+`;
+
+window.UNCLOSEAI_FLOATING_BUTTON = false;
+window.UNCLOSEAI_SKIP_INIT = false;
+
+function openAI(){
+    if(window.uncloseai && window.uncloseai.toggleUncloseaiEmbeddedModal){
+        window.uncloseai.toggleUncloseaiEmbeddedModal();
+    } else {
+        alert("AI is loading...");
+    }
+}
+</script>
+
+<script src="https://uncloseai.com/uncloseai.js" type="module" defer></script>
+
+</body>
+</html>

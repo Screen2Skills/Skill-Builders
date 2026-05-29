@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Game Development</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --easy: #4ade80;
+            --medium: #facc15;
+            --hard: #f87171;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Project Learning Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Tutorial Card Styling */
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .meta-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Difficulty Badge Indicators */
+        .tag.easy { color: var(--easy); border: 1px solid rgba(74, 222, 128, 0.2); }
+        .tag.medium { color: var(--medium); border: 1px solid rgba(250, 204, 21, 0.2); }
+        .tag.hard { color: var(--hard); border: 1px solid rgba(248, 113, 113, 0.2); }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Curriculum Checklist Preview */
+        .learning-points {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            border-top: 1px solid #334155;
+            padding-top: 1rem;
+        }
+
+        .learning-points li {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .learning-points li::before {
+            content: "✓";
+            color: var(--accent);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .card .cta-btn {
+            background-color: var(--accent);
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .card .cta-btn:hover {
+            background-color: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="./index.html" class="back-link">← Back to Main Page</a>
+        
+        <header>
+            <h1>Game Development Tracks</h1>
+            <p>Select a project below to start coding, building, and launching your own games.</p>
+        </header>
+
+        <main class="projects-grid">
+            
+            <div class="card">
+                <div>
+                    <div class="meta-tags">
+                        <span class="tag easy">Beginner</span>
+                        <span class="tag">2D Arcade</span>
+                        <span class="tag">Estimated: 4 hrs</span>
+                    </div>
+                    <h3>Build a 2D Platformer</h3>
+                    <p>Learn the core fundamentals of physics engines, sprite animations, and basic level design blueprints.</p>
+                    
+                    <ul class="learning-points">
+                        <li>Player movement & double jumping</li>
+                        <li>Tilemaps & platform collision</li>
+                        <li>Collectible items & score UI</li>
+                    </ul>
+                </div>
+                <a href="platformer.html" class="cta-btn">Start Tutorial →</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="meta-tags">
+                        <span class="tag medium">Intermediate</span>
+                        <span class="tag">3D Action</span>
+                        <span class="tag">Estimated: 8 hrs</span>
+                    </div>
+                    <h3>3D Arena Shooter Mech</h3>
+                    <p>Dive into 3D space vectors. Master raycasting for projectile logic, enemy AI spawning, and camera management.</p>
+                    
+                    <ul class="learning-points">
+                        <li>First-person/Third-person control</li>
+                        <li>Raycasting & hit-detection systems</li>
+                        <li>Basic State Machine AI enemies</li>
+                    </ul>
+                </div>
+                <a href="3d.html" class="cta-btn">Start Tutorial →</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="meta-tags">
+                        <span class="tag hard">Advanced</span>
+                        <span class="tag">Logic & Math</span>
+                        <span class="tag">Estimated: 6 hrs</span>
+                    </div>
+                    <h3>Physics-Based Puzzle</h3>
+                    <p>Explore complex grid logic, object states, saving local data, and programmatic puzzle validation tracks.</p>
+                    
+                    <ul class="learning-points">
+                        <li>Gravity manipulation mechanics</li>
+                        <li>Level progression & data persistence</li>
+                        <li>Dynamic, procedurally reactive audio</li>
+                    </ul>
+                </div>
+                <a href="puzzle.html" class="cta-btn">Start Tutorial →</a>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

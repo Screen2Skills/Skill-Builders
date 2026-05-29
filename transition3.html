@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entering Game Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top,#0b1020,#020617);
+    color:#22d3ee;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,rgba(34,211,238,0.2),transparent 70%);
+    filter:blur(40px);
+    animation:move 4s infinite;
+}
+
+@keyframes move{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+}
+
+.card{
+    text-align:center;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    z-index:2;
+}
+
+h2{color:#a78bfa;}
+
+.bar{
+    width:250px;
+    height:6px;
+    background:#111827;
+    margin-top:15px;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee);
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="card">
+    <div style="font-size:3rem;">🎮</div>
+    <h2>Entering Game Dev Hub</h2>
+    <p>Loading developer environment...</p>
+
+    <div class="bar">
+        <div class="fill" id="fill"></div>
+    </div>
+</div>
+
+<script>
+let p=0;
+let bar=document.getElementById("fill");
+
+let t=setInterval(()=>{
+    p+=10;
+    bar.style.width=p+"%";
+
+    if(p>=100){
+        clearInterval(t);
+        document.body.style.transition="opacity 0.8s";
+        document.body.style.opacity="0";
+
+        setTimeout(()=>location.href="index3.html",800);
+    }
+},200);
+</script>
+
+</body>
+</html>

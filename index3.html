@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Dev Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(10px);
+    position:sticky;
+    top:0;
+    z-index:10;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav h1{
+    color:#60a5fa;
+    font-size:1.4rem;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#60a5fa;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:90px 20px 60px;
+}
+
+.hero h2{
+    font-size:3.2rem;
+    color:#60a5fa;
+    text-shadow:0 0 18px rgba(96,165,250,0.35);
+}
+
+.hero p{
+    margin-top:10px;
+    opacity:0.85;
+    font-size:1.1rem;
+}
+
+/* CARDS */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding:22px;
+    border-radius:18px;
+    transition:0.35s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+/* ✅ Balanced glow + click fix */
+.card::before{
+    content:'';
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background:
+        radial-gradient(circle, rgba(96,165,250,0.22), transparent 60%),
+        radial-gradient(circle at center, rgba(96,165,250,0.12), transparent 75%);
+    transform: rotate(25deg);
+    pointer-events:none;
+}
+
+/* ✅ Soft hover */
+.card:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 12px 30px rgba(96,165,250,0.18),
+        0 0 15px rgba(96,165,250,0.12);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#93c5fd;
+}
+
+.card p{
+    opacity:0.9;
+    margin-bottom:15px;
+}
+
+.card a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* FLOAT BUTTON */
+.dev-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2rem;
+    cursor:pointer;
+    box-shadow:0 0 22px rgba(96,165,250,0.5);
+    transition:0.3s;
+    z-index:100;
+}
+
+.dev-btn:hover{
+    transform:scale(1.1) rotate(10deg);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>🎮 Screen to GAME DEV</h1>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h2>Game Dev World</h2>
+    <p>Create. Code. Build your own games from imagination 🎮</p>
+</section>
+
+<section class="container">
+
+    <div class="card">
+        <h3>Game Development Scope</h3>
+        <p>Explore careers in Unity, Unreal Engine, indie games & studios.</p>
+        <a href="scope3.html">Learn More →</a>
+    </div>
+
+    <div class="card">
+        <h3>Learn Coding</h3>
+        <p>Start with scratch and then learn python ,C#,C++ and javascript, and game logic basics.</p>
+        <a href="unity.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>Game Projects</h3>
+        <p>Create 2D & 3D games like platformers, shooters & puzzles.</p>
+        <a href="pro.html">View Projects →</a>
+    </div>
+
+    <div class="card">
+        <h3>Game Tutorials</h3>
+        <p>Step-by-step guides to build real playable games.</p>
+        <a href="tu3.html">Watch Tutorials →</a>
+    </div>
+
+    <div class="card">
+        <h3>Game Jams</h3>
+        <p>Join competitions and build games in limited time.</p>
+        <a href="jams.html">Join Now →</a>
+    </div>
+
+</section>
+
+<div class="dev-btn" onclick="openAI()">🎮</div>
+
+<script>
+window.UNCLOSEAI_SYSTEM_PROMPT = `
+You are a Game Development AI tutor.
+Only answer topics related to game development, coding, Unity, Unreal Engine, C#, C++, game design, physics, animation, and game careers.
+If user asks outside topic, say:
+"I only help with game development topics. Ask me about coding, engines, game design, or building games."
+`;
+
+window.UNCLOSEAI_FLOATING_BUTTON = false;
+window.UNCLOSEAI_SKIP_INIT = false;
+
+function openAI(){
+    if(window.uncloseai && window.uncloseai.toggleUncloseaiEmbeddedModal){
+        window.uncloseai.toggleUncloseaiEmbeddedModal();
+    } else {
+        alert("AI is loading...");
+    }
+}
+</script>
+<!-- ✅ defer added -->
+<script src="https://uncloseai.com/uncloseai.js" type="module" defer></script>
+
+</body>
+</html>

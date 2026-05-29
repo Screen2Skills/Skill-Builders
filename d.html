@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Drawing Scope</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#60a5fa;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>💻 Digital Drawing Scope</h1>
+<p>Click each topic to explore</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('tools')"><h3>Tools</h3></div>
+<div class="card" onclick="show('software')"><h3>Software</h3></div>
+<div class="card" onclick="show('layers')"><h3>Layers</h3></div>
+<div class="card" onclick="show('editing')"><h3>Editing</h3></div>
+<div class="card" onclick="show('speed')"><h3>Speed</h3></div>
+<div class="card" onclick="show('industry')"><h3>Industry Use</h3></div>
+<div class="card" onclick="show('career')"><h3>Career</h3></div>
+<div class="card" onclick="show('future')"><h3>Future</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+
+function show(t){
+
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="tools"){
+title.innerText="Tools";
+content.innerText="Digital drawing uses tablets, stylus pens, and drawing monitors for precise control.";
+}
+
+else if(t==="software"){
+title.innerText="Software";
+content.innerText="Popular tools include Photoshop, Procreate, Krita, and Ibis Paint.";
+}
+
+else if(t==="layers"){
+title.innerText="Layers System";
+content.innerText="Layers allow artists to draw different elements separately and edit easily.";
+}
+
+else if(t==="editing"){
+title.innerText="Editing";
+content.innerText="Mistakes can be fixed instantly with undo, erase, and transform tools.";
+}
+
+else if(t==="speed"){
+title.innerText="Speed & Efficiency";
+content.innerText="Digital tools make drawing faster with brushes, presets, and shortcuts.";
+}
+
+else if(t==="industry"){
+title.innerText="Industry Use";
+content.innerText="Used in animation, gaming, movies, advertising, and UI/UX design.";
+}
+
+else if(t==="career"){
+title.innerText="Career Opportunities";
+content.innerText="Jobs include illustrator, concept artist, designer, and animator.";
+}
+
+else if(t==="future"){
+title.innerText="Future Scope";
+content.innerText="Digital art is growing rapidly with AI tools, gaming industry, and online content creation.";
+}
+
+}
+
+</script>
+
+</body>
+</html>

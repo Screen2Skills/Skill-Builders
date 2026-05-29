@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Life Robotics</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px;
+    background: #020617;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #a78bfa;
+}
+
+/* Section */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Info box */
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #020617;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>
+    <h1>🏠 Daily Life Robotics</h1>
+    <p>Robots that assist us in everyday life</p>
+</header>
+
+<section class="section">
+    <h2>Explore Everyday Robots</h2>
+
+    <div class="container">
+
+        <div class="card" onclick="show('cleaning')">
+            <h3>Cleaning Robots</h3>
+            <p>Automatic home cleaning</p>
+        </div>
+
+        <div class="card" onclick="show('assistants')">
+            <h3>Smart Assistants</h3>
+            <p>Voice-controlled helpers</p>
+        </div>
+
+        <div class="card" onclick="show('kitchen')">
+            <h3>Kitchen Robots</h3>
+            <p>Cooking and food preparation</p>
+        </div>
+
+        <div class="card" onclick="show('security')">
+            <h3>Home Security Robots</h3>
+            <p>Monitor and protect homes</p>
+        </div>
+
+        <div class="card" onclick="show('elderly')">
+            <h3>Elderly Care Robots</h3>
+            <p>Assist senior citizens</p>
+        </div>
+
+        <div class="card" onclick="show('future')">
+            <h3>Future Smart Homes</h3>
+            <p>Fully automated living</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h2 id="title">Click a topic</h2>
+        <p id="content">Information will appear here.</p>
+    </div>
+</section>
+
+<script>
+
+function show(topic) {
+
+    let title = document.getElementById("title");
+    let content = document.getElementById("content");
+
+    if(topic === "cleaning") {
+        title.innerText = "Cleaning Robots";
+        content.innerText = "Cleaning robots like robotic vacuum cleaners automatically clean floors, saving time and effort in daily household chores.";
+    }
+
+    else if(topic === "assistants") {
+        title.innerText = "Smart Assistants";
+        content.innerText = "Smart assistants respond to voice commands to play music, control lights, set reminders, and answer questions.";
+    }
+
+    else if(topic === "kitchen") {
+        title.innerText = "Kitchen Robots";
+        content.innerText = "Kitchen robots help in cooking, chopping, and preparing meals, making food preparation faster and easier.";
+    }
+
+    else if(topic === "security") {
+        title.innerText = "Home Security Robots";
+        content.innerText = "Security robots monitor homes using cameras and sensors, detecting unusual activity and alerting homeowners.";
+    }
+
+    else if(topic === "elderly") {
+        title.innerText = "Elderly Care Robots";
+        content.innerText = "These robots assist elderly people with daily tasks, provide reminders, and ensure safety at home.";
+    }
+
+    else if(topic === "future") {
+        title.innerText = "Future Smart Homes";
+        content.innerText = "Future homes will use advanced robotics and AI to automate daily life, from cleaning to cooking and personal assistance.";
+    }
+}
+
+</script>
+
+</body>
+</html>

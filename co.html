@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Theory Scope</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:white;}
+header{text-align:center;padding:40px;background:#020617;color:#fbbf24;}
+.section{text-align:center;padding:30px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#1e293b;padding:20px;border-radius:15px;cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.05);background:#334155;}
+.info-box{margin-top:25px;padding:20px;background:#020617;border-radius:10px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎨 Color Theory</h1>
+<p>Understanding colors in art</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('primary')"><h3>Primary Colors</h3></div>
+<div class="card" onclick="show('secondary')"><h3>Secondary Colors</h3></div>
+<div class="card" onclick="show('complementary')"><h3>Complementary</h3></div>
+<div class="card" onclick="show('warmcool')"><h3>Warm vs Cool</h3></div>
+<div class="card" onclick="show('shading')"><h3>Shading</h3></div>
+<div class="card" onclick="show('mood')"><h3>Mood & Emotion</h3></div>
+<div class="card" onclick="show('lighting')"><h3>Lighting</h3></div>
+<div class="card" onclick="show('usage')"><h3>Usage</h3></div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+
+function show(t){
+
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="primary"){
+title.innerText="Primary Colors";
+content.innerText="Red, blue, and yellow are the base colors that cannot be created by mixing others.";
+}
+
+else if(t==="secondary"){
+title.innerText="Secondary Colors";
+content.innerText="Secondary colors are made by mixing primary colors, like green, orange, and purple.";
+}
+
+else if(t==="complementary"){
+title.innerText="Complementary Colors";
+content.innerText="Colors opposite each other on the color wheel create strong contrast.";
+}
+
+else if(t==="warmcool"){
+title.innerText="Warm vs Cool Colors";
+content.innerText="Warm colors feel energetic, while cool colors feel calm and relaxing.";
+}
+
+else if(t==="shading"){
+title.innerText="Shading with Color";
+content.innerText="Adding darker and lighter tones creates depth and realism.";
+}
+
+else if(t==="mood"){
+title.innerText="Mood & Emotion";
+content.innerText="Colors influence emotions, like red for energy or blue for calmness.";
+}
+
+else if(t==="lighting"){
+title.innerText="Lighting";
+content.innerText="Lighting affects how colors appear in different environments.";
+}
+
+else if(t==="usage"){
+title.innerText="Usage in Art";
+content.innerText="Color theory is used in painting, digital art, animation, and design.";
+}
+
+}
+
+</script>
+
+</body>
+</html>

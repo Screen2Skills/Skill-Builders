@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Robotics</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px;
+    background: #020617;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #f59e0b;
+}
+
+/* Section */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Info box */
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #020617;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>
+    <h1>🏭 Industrial Robotics</h1>
+    <p>Automation in factories and modern production</p>
+</header>
+
+<section class="section">
+    <h2>Explore Industrial Automation</h2>
+
+    <div class="container">
+
+        <div class="card" onclick="show('assembly')">
+            <h3>Assembly Line Robots</h3>
+            <p>Build products efficiently</p>
+        </div>
+
+        <div class="card" onclick="show('welding')">
+            <h3>Welding Robots</h3>
+            <p>High-precision metal joining</p>
+        </div>
+
+        <div class="card" onclick="show('packaging')">
+            <h3>Packaging Robots</h3>
+            <p>Fast and accurate packing</p>
+        </div>
+
+        <div class="card" onclick="show('quality')">
+            <h3>Quality Inspection</h3>
+            <p>Detect defects using AI</p>
+        </div>
+
+        <div class="card" onclick="show('logistics')">
+            <h3>Warehouse Automation</h3>
+            <p>Smart storage and transport</p>
+        </div>
+
+        <div class="card" onclick="show('future')">
+            <h3>Future of Industry</h3>
+            <p>Smart factories & AI</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h2 id="title">Click a topic</h2>
+        <p id="content">Information will appear here.</p>
+    </div>
+</section>
+
+<script>
+
+function show(topic) {
+
+    let title = document.getElementById("title");
+    let content = document.getElementById("content");
+
+    if(topic === "assembly") {
+        title.innerText = "Assembly Line Robots";
+        content.innerText = "Assembly robots are used in factories to build products like cars, electronics, and appliances quickly and accurately.";
+    }
+
+    else if(topic === "welding") {
+        title.innerText = "Welding Robots";
+        content.innerText = "Welding robots join metal parts with high precision, especially in automobile manufacturing, improving safety and quality.";
+    }
+
+    else if(topic === "packaging") {
+        title.innerText = "Packaging Robots";
+        content.innerText = "Packaging robots sort, pack, and label products at high speed, reducing human effort and increasing efficiency.";
+    }
+
+    else if(topic === "quality") {
+        title.innerText = "Quality Inspection";
+        content.innerText = "AI-powered inspection robots use cameras and sensors to detect defects and ensure high product quality.";
+    }
+
+    else if(topic === "logistics") {
+        title.innerText = "Warehouse Automation";
+        content.innerText = "Autonomous robots move goods in warehouses, manage inventory, and speed up delivery processes.";
+    }
+
+    else if(topic === "future") {
+        title.innerText = "Future of Industrial Robotics";
+        content.innerText = "Future factories will use smart robots, AI, and IoT to create fully automated and efficient production systems.";
+    }
+}
+
+</script>
+
+</body>
+</html>

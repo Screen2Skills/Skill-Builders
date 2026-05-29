@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Game Development | Core Scope & Horizons</title>
+    <style>
+        :root {
+            --bg-main: #0a0b10;
+            --bg-card: #12141c;
+            --accent-neon: #00ffcc;
+            --accent-purple: #7000ff;
+            --text-primary: #ffffff;
+            --text-secondary: #8b949e;
+            --border-glow: rgba(0, 255, 204, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation Bar */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+            background: rgba(10, 11, 16, 0.85); backdrop-filter: blur(8px);
+            padding: 15px 30px; border-bottom: 1px solid #1f2433;
+            display: flex; gap: 20px;
+        }
+        nav a { color: #fff; text-decoration: none; font-size: 14px; font-weight: bold; transition: color 0.2s; }
+        nav a:hover { color: var(--accent-neon); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: #222533; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-neon); }
+
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(112, 0, 255, 0.15) 0%, transparent 60%);
+            padding: 80px 20px 20px 20px;
+            border-bottom: 1px solid #1f2433;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p { color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        h2 { font-size: 2rem; margin-bottom: 40px; position: relative; display: inline-block; }
+        h2::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 3px; background-color: var(--accent-neon); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
+
+        .card {
+            background-color: var(--bg-card); border: 1px solid #1f2433; border-radius: 12px; padding: 30px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-neon)); opacity: 0; transition: opacity 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: rgba(0, 255, 204, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--border-glow);
+        }
+        .card:hover::before { opacity: 1; }
+        .card-icon { font-size: 2rem; margin-bottom: 15px; color: var(--accent-neon); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 12px; color: #fff; }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .table-container { background-color: var(--bg-card); border: 1px solid #1f2433; border-radius: 12px; overflow: hidden; margin-top: 40px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        th, td { padding: 18px 24px; border-bottom: 1px solid #1f2433; }
+        th { background-color: #161924; color: var(--accent-neon); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #161924; color: #fff; }
+
+        .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .pill-indigo { background: rgba(112, 0, 255, 0.15); color: #a366ff; border: 1px solid rgba(112, 0, 255, 0.3); }
+        .pill-cyan { background: rgba(0, 255, 204, 0.15); color: var(--accent-neon); border: 1px solid rgba(0, 255, 204, 0.3); }
+
+        blockquote { background: linear-gradient(90deg, #12141c, transparent); border-left: 4px solid var(--accent-purple); padding: 20px; margin: 40px 0; border-radius: 0 12px 12px 0; font-style: italic; color: #d1d5db; }
+        footer { text-align: center; padding: 40px 20px; color: var(--text-secondary); font-size: 0.85rem; border-top: 1px solid #1f2433; background-color: #07080c; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            header p { font-size: 1rem; }
+            th, td { padding: 12px 16px; }
+            table { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </nav>
+
+    <header>
+        <h1>The Scope of Game Development</h1>
+        <p>A multi-disciplinary intersection of engineering, interactive design, spatial logic, and narrative architecture.</p>
+    </header>
+
+    <div class="container">
+        <h2>The Core Pillars</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Engine Architecture</h3>
+                <p>Developing underlying computational systems. Handles low-level memory layout, multi-threaded task scheduling, graphics pipelines (DirectX/Vulkan), physical state vectors, and binary asset serialization engines.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>Technical Art & Assets</h3>
+                <p>Bridging pure engineering with aesthetic assets. Focuses on procedural shader optimization, dynamic animation state trees, vertex computation, skeletal rig structures, and strict hardware budget optimization.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🕹️</div>
+                <h3>Gameplay Mechanics</h3>
+                <p>Translating logical rules into player interactions. Designing state machines governing input processing, collision systems, character movement vectors, ability systems, and local feedback loop UI mechanics.</p>
+            </div>
+        </div>
+
+        <blockquote>
+            "Game development demands balancing strict sub-millisecond execution loops alongside abstract creative narrative systems."
+        </blockquote>
+
+        <h2>Production Horizons & Scales</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tier Classification</th>
+                        <th>Typical Team Configuration</th>
+                        <th>Engineering Complexity</th>
+                        <th>Primary Distribution Scope</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AAA (Blockbuster)</strong></td>
+                        <td>100 - 500+ Specialists</td>
+                        <td>Custom engine forks, microservices, highly concurrent architecture</td>
+                        <td>Multiplatform console, high-end PC, global physical/digital distribution</td>
+                    </tr>
+                    <tr>
+                        <td><strong>III (Independent AAA)</strong></td>
+                        <td>20 - 100 Developers</td>
+                        <td>Commercial engines (Unreal/Unity) with heavy modular tool overrides</td>
+                        <td>Targeted digital storefronts, multi-platform console ports</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Indie / Mid-Market</strong></td>
+                        <td>2 - 20 Developers</td>
+                        <td>Standard engine middleware APIs, high asset-store dependency</td>
+                        <td>Steam, Epic Games Store, independent platform launchers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Solo / Hyper-Casual</strong></td>
+                        <td>1 Developer</td>
+                        <td>Lightweight engines, template systems, rapid logic builds</td>
+                        <td>Mobile app stores (iOS/Android), web hosting platforms</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br><br><br>
+
+        <h2>Functional Ecosystems</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Network Systems</h3>
+                <p>Server-client topology frameworks, authoritative servers, deterministic rollback algorithms, and database profile replication over high-latency networks.</p>
+                <div style="margin-top: 15px;"><span class="pill pill-indigo">Engineering</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Hierarchical Finite State Machines (HFSM), Behavior Trees, utility systems, and spatial navigation meshes (NavMesh) built for pathfinding logic.</p>
+                <div style="margin-top: 15px;"><span class="pill pill-indigo">Engineering</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📐</div>
+                <h3>Level Architecture</h3>
+                <p>Translating gray-box conceptual mechanics into interactive environments. Controlling visual flow, pacing parameters, difficulty curves, and environmental storytelling blocks.</p>
+                <div style="margin-top: 15px;"><span class="pill pill-cyan">Design</span></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketching Scope</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px;
+    background:#020617;
+    color:#fbbf24;
+}
+
+.section{
+    padding:30px;
+    text-align:center;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#334155;
+}
+
+.info-box{
+    margin-top:25px;
+    padding:20px;
+    background:#020617;
+    border-radius:10px;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+
+<header>
+<h1>✏️ Sketching Scope</h1>
+<p>Click each topic to learn its scope</p>
+</header>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" onclick="show('obs')">
+<h3>Observation</h3>
+</div>
+
+<div class="card" onclick="show('shapes')">
+<h3>Basic Shapes</h3>
+</div>
+
+<div class="card" onclick="show('shading')">
+<h3>Shading</h3>
+</div>
+
+<div class="card" onclick="show('creativity')">
+<h3>Creativity</h3>
+</div>
+
+<div class="card" onclick="show('design')">
+<h3>Design Skills</h3>
+</div>
+
+<div class="card" onclick="show('career')">
+<h3>Career Use</h3>
+</div>
+
+<div class="card" onclick="show('practice')">
+<h3>Practice</h3>
+</div>
+
+<div class="card" onclick="show('importance')">
+<h3>Importance</h3>
+</div>
+
+</div>
+
+<div class="info-box">
+<h2 id="title">Click any card</h2>
+<p id="content"></p>
+</div>
+
+</section>
+
+<script>
+
+function show(t){
+
+let title=document.getElementById("title");
+let content=document.getElementById("content");
+
+if(t==="obs"){
+title.innerText="Observation Skills";
+content.innerText="Sketching improves your ability to observe real-world objects carefully and draw accurate details.";
+}
+
+else if(t==="shapes"){
+title.innerText="Basic Shapes";
+content.innerText="All drawings start from simple shapes like circles, squares, and triangles.";
+}
+
+else if(t==="shading"){
+title.innerText="Shading Techniques";
+content.innerText="Shading adds depth using light and shadow, making drawings realistic.";
+}
+
+else if(t==="creativity"){
+title.innerText="Creativity";
+content.innerText="Sketching helps you imagine and create new artistic ideas freely.";
+}
+
+else if(t==="design"){
+title.innerText="Design Skills";
+content.innerText="Used in architecture, product design, and visual planning.";
+}
+
+else if(t==="career"){
+title.innerText="Career Use";
+content.innerText="Sketching is used in animation, illustration, fashion design, and game design.";
+}
+
+else if(t==="practice"){
+title.innerText="Regular Practice";
+content.innerText="Daily sketching improves control, speed, and accuracy.";
+}
+
+else if(t==="importance"){
+title.innerText="Importance";
+content.innerText="Sketching is the foundation of all visual arts and professional drawing fields.";
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Robotics Exploration</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b0f1a;
+    color: white;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px;
+    background: #020617;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #60a5fa;
+}
+
+/* Section */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Info box */
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #020617;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="Home Index.html">Home</a>
+        <a href="mailto:screen2skills@gmail.com">Contact</a>
+    </div>
+</nav>
+<header>
+    <h1>🚀 Space Exploration Robotics</h1>
+    <p>Discover robots used in space missions</p>
+</header>
+
+<section class="section">
+    <h2>Explore Space Robots</h2>
+
+    <div class="container">
+
+        <div class="card" onclick="show('rovers')">
+            <h3>Mars Rovers</h3>
+            <p>Explore planets like Mars</p>
+        </div>
+
+        <div class="card" onclick="show('station')">
+            <h3>Space Station Robots</h3>
+            <p>Assist astronauts in orbit</p>
+        </div>
+
+        <div class="card" onclick="show('probes')">
+            <h3>Space Probes</h3>
+            <p>Travel deep into space</p>
+        </div>
+
+        <div class="card" onclick="show('arms')">
+            <h3>Robotic Arms</h3>
+            <p>Handle objects in space</p>
+        </div>
+
+        <div class="card" onclick="show('landers')">
+            <h3>Landers</h3>
+            <p>Touch down on planets</p>
+        </div>
+
+        <div class="card" onclick="show('future')">
+            <h3>Future Robots</h3>
+            <p>Next-gen space technology</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h2 id="title">Click a topic</h2>
+        <p id="content">Information will appear here.</p>
+    </div>
+</section>
+
+<script>
+
+function show(topic) {
+
+    let title = document.getElementById("title");
+    let content = document.getElementById("content");
+
+    if(topic === "rovers") {
+        title.innerText = "Mars Rovers";
+        content.innerText = "Mars rovers like Perseverance and Curiosity explore the Martian surface, collect samples, and search for signs of past life.";
+    }
+
+    else if(topic === "station") {
+        title.innerText = "Space Station Robots";
+        content.innerText = "Robots like Canadarm2 help astronauts by moving equipment, capturing spacecraft, and performing maintenance on the International Space Station.";
+    }
+
+    else if(topic === "probes") {
+        title.innerText = "Space Probes";
+        content.innerText = "Space probes travel far into space to study planets, stars, and galaxies. They send valuable data back to Earth.";
+    }
+
+    else if(topic === "arms") {
+        title.innerText = "Robotic Arms";
+        content.innerText = "Robotic arms are used in spacecraft to repair satellites, assemble structures, and handle delicate tasks in zero gravity.";
+    }
+
+    else if(topic === "landers") {
+        title.innerText = "Landers";
+        content.innerText = "Landers like Vikram (Chandrayaan-3) land on planetary surfaces to study soil, temperature, and environment.";
+    }
+
+    else if(topic === "future") {
+        title.innerText = "Future Robots";
+        content.innerText = "Future space robots may build colonies on Mars, mine asteroids, and explore distant planets without human presence.";
+    }
+}
+
+</script>
+
+</body>
+</html>
